@@ -1,0 +1,411 @@
+/* 
+   CALCULADORA DE NOTAS - ESTILOS (versión responsiva)
+
+   Enfoque MOBILE-FIRST: los estilos base son los del celular
+   (una sola columna). Las mejoras para pantallas más grandes
+   se agregan al final con dos media queries (min-width).
+   Todas las medidas son relativas (rem, %, fr): 1rem = 16px
+   por defecto, pero crece si la persona agranda la letra de
+   su navegador.
+
+   Dónde está cada cosa (para buscarlo rápido):
+   - FLEXBOX .......... .encabezado, .fila, .botones
+   - GRID ............. .pagina, .cortes, .resumen
+   - MEDIA QUERY 1 .... desde 48rem (768px): cortes en 3 columnas
+   - MEDIA QUERY 2 .... desde 75rem (1200px): formulario | resumen
+   - TRANSICIONES ..... .boton, .caja
+   - ANIMACIONES ...... @keyframes aparecer y temblar
+   - REDUCIR MOVIMIENTO @media (prefers-reduced-motion)
+    */
+
+body {
+    margin: 0;
+    background-color: #F2F7FB;
+    color: #10253A;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* ---------- ENCABEZADO ----------
+   FLEXBOX en columna: el logo, la universidad y el título quedan
+   apilados y centrados sin usar márgenes manuales. */
+.encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0D699F;
+    color: #FFFFFF;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border-bottom: 0.375rem solid #EEA123;
+}
+
+.universidad {
+    margin: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.encabezado h1 {
+    margin: 0.5rem 0 0 0;
+    font-size: 1.75rem;
+}
+
+.logo {
+    height: 3.5rem;
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+
+/* ---------- CONTENEDOR GENERAL ----------
+   CONTENEDOR FLUIDO: ocupa todo el ancho (100%) pero con un máximo.
+   GRID con áreas con nombre: en el celular las secciones quedan
+   apiladas en una sola columna (patrón "columnas apilables").
+   minmax(0, 1fr) evita que un contenido ancho empuje la página
+   y genere desplazamiento horizontal. */
+.pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "instrucciones"
+        "cortes"
+        "botones"
+        "resumen"
+        "pie";
+    gap: 1rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.instrucciones { grid-area: instrucciones; }
+.cortes        { grid-area: cortes; }
+.botones       { grid-area: botones; }
+.resumen       { grid-area: resumen; }
+.pie           { grid-area: pie; }
+
+
+/* ---------- INSTRUCCIONES Y TARJETAS ---------- */
+.instrucciones,
+.tarjeta {
+    background-color: #FFFFFF;
+    border: 1px solid #C9D9E6;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.instrucciones h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    color: #0D699F;
+}
+
+.instrucciones li {
+    margin-bottom: 0.375rem;
+}
+
+.minima {
+    background-color: #FFF4DC;
+    border-left: 0.375rem solid #EEA123;
+    padding: 0.5rem 0.75rem;
+    margin: 0.75rem 0 0 0;
+    font-weight: bold;
+}
+
+
+/* ---------- TARJETAS DE LOS CORTES ----------
+   GRID: en el celular las tres tarjetas van en una columna (1fr).
+   Con la MEDIA QUERY 1 (más abajo) pasan a tres columnas. */
+.cortes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.tarjeta h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.375rem;
+}
+
+.porcentaje {
+    color: #4A5D70;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+
+/* En las tarjetas de los cortes el "vale 30%" va en su propia línea:
+   así los tres títulos miden lo mismo y los campos quedan alineados
+   aunque las tarjetas estén una al lado de la otra. */
+.cortes h2 .porcentaje {
+    display: block;
+}
+
+.nota-corte {
+    margin: 0 0 0.5rem 0;
+    color: #0D699F;
+}
+
+
+/* ---------- FILAS DE CAMPOS (formulario adaptable) ----------
+   FLEXBOX en fila: la etiqueta ocupa el espacio disponible
+   (flex: 1) y la caja de la nota queda a la derecha. Con flex-wrap,
+   si la pantalla o la tarjeta es muy angosta, la caja baja debajo
+   de la etiqueta y nada se desborda. Las etiquetas siempre son
+   visibles (no se usa solo el placeholder). */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    margin: 0.75rem 0;
+}
+
+label {
+    flex: 1 1 6rem;
+    font-weight: bold;
+}
+
+.caja {
+    flex: 0 0 5.5rem;
+    width: 5.5rem;
+    box-sizing: border-box;
+    padding: 0.625rem;
+    font-size: 1.125rem;
+    text-align: center;
+    border: 2px solid #5A86A6;
+    border-radius: 0.5rem;
+    /* TRANSICIÓN: el borde y el resplandor cambian suavemente */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caja:focus {
+    outline: 3px solid #EEA123;
+}
+
+/* Error: además del color, el campo tiene borde discontinuo y
+   el mensaje de la tarjeta de resultado dice cuál es la nota.
+   ANIMACIÓN "temblar": el campo se sacude un poco al fallar. */
+.error {
+    border: 2px dashed #B03A25;
+    background-color: #FBE9E5;
+    animation: temblar 0.35s ease;
+}
+
+
+/* ---------- BOTONES ----------
+   FLEXBOX: los botones se reparten el ancho de la fila
+   (flex: 1 1 10rem). Si no caben juntos, el segundo baja y cada uno
+   ocupa todo el ancho: cómodos para tocar con el dedo.
+   min-height de 3rem = 48px, un tamaño táctil recomendado. */
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.boton {
+    flex: 1 1 10rem;
+    min-height: 3rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    padding: 0.875rem 1.5rem;
+    border: 2px solid #0D699F;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    /* TRANSICIÓN: el color y el tamaño cambian de forma gradual */
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+.principal {
+    background-color: #0D699F;
+    color: #FFFFFF;
+}
+
+.principal:hover {
+    background-color: #08456B;
+}
+
+.secundario {
+    background-color: #FFFFFF;
+    color: #0D699F;
+}
+
+.secundario:hover {
+    background-color: #E8F1F8;
+}
+
+
+/* ---------- RESULTADOS ----------
+   GRID: la nota definitiva y el "cuánto necesito en el corte 3"
+   quedan una al lado de la otra cuando hay espacio (2 columnas de
+   al menos 16rem) y una debajo de otra en el celular.
+   min(16rem, 100%) evita desbordes en pantallas muy pequeñas. */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.etiqueta {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4A5D70;
+}
+
+.numero {
+    margin: 0.25rem 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* ANIMACIÓN "aparecer": JavaScript agrega la clase .animar a la
+   tarjeta cada vez que cambia el resultado (ver calculadora.js). */
+.animar {
+    animation: aparecer 0.45s ease;
+}
+
+
+/* ---------- ESTADOS DE LAS TARJETAS DE RESULTADO ----------
+   El estado NO depende solo del color: cada título lleva un símbolo
+   (✓ ! ✕) y un texto que lo explica. */
+.neutro {
+    background-color: #FFFFFF;
+    border-left: 0.375rem solid #5A86A6;
+}
+
+.bien {
+    background-color: #E6F4EE;
+    border-left: 0.375rem solid #13785C;
+}
+
+.alerta {
+    background-color: #FFF4DC;
+    border-left: 0.375rem solid #EEA123;
+}
+
+.mal {
+    background-color: #FBE9E5;
+    border-left: 0.375rem solid #B03A25;
+}
+
+.bien h2,
+.bien .numero {
+    color: #13785C;
+}
+
+.alerta h2,
+.alerta .numero {
+    color: #955900;
+}
+
+.mal h2,
+.mal .numero {
+    color: #B03A25;
+}
+
+.bien h2::before   { content: "\2713\00a0"; }   /* ✓ */
+.alerta h2::before { content: "!\00a0"; }
+.mal h2::before    { content: "\2715\00a0"; }   /* ✕ */
+
+.pie {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #4A5D70;
+    text-align: center;
+}
+
+
+/* ---------- ANIMACIONES (@keyframes) ---------- */
+
+/* La tarjeta aparece desde un poco más abajo y se hace visible */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* La caja con error se sacude horizontalmente */
+@keyframes temblar {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-0.3rem); }
+    75%      { transform: translateX(0.3rem); }
+}
+
+
+/* 
+   MEDIA QUERY 1: TABLETA (desde 48rem = 768px)
+   Hay espacio para poner las tres tarjetas de los cortes en tres
+   columnas iguales. Cambio verificable: en 768px las tarjetas
+   quedan lado a lado en vez de una debajo de otra.
+   */
+@media (min-width: 48rem) {
+    .cortes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .encabezado h1 {
+        font-size: 2rem;
+    }
+}
+
+
+/* 
+   MEDIA QUERY 2: ESCRITORIO (desde 75rem = 1200px)
+   La página se reorganiza en dos columnas con grid-template-areas:
+   a la izquierda instrucciones, cortes y botones; a la derecha el
+   resumen, que se queda a la vista mientras se baja por el formulario
+   (position: sticky). Cambio verificable: en 1366px el resultado
+   ya no queda al final de la página.
+   */
+@media (min-width: 75rem) {
+    .pagina {
+        max-width: 80rem;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-areas:
+            "instrucciones resumen"
+            "cortes        resumen"
+            "botones       resumen"
+            "pie           pie";
+    }
+
+    .resumen {
+        align-self: start;
+        position: sticky;
+        top: 1rem;
+    }
+}
+
+
+/* 
+   REDUCIR MOVIMIENTO (accesibilidad)
+   Si la persona activó "reducir movimiento" en su sistema,
+   se quitan las animaciones y transiciones.
+   */
+@media (prefers-reduced-motion: reduce) {
+    .animar,
+    .error {
+        animation: none;
+    }
+
+    .boton,
+    .caja {
+        transition: none;
+    }
+
+    .boton:active {
+        transform: none;
+    }
+}
