@@ -93,3 +93,9 @@ Estudiante de Ingeniería de Sistemas.
 
 Proyecto académico de desarrollo web.
 
+## 📸 Capturas de pantalla
+
+### Panel principal
+![Dashboard](assets/screenshots/panel.PNG)
+
+
